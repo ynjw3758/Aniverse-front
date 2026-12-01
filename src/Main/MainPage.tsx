@@ -1,5 +1,5 @@
 import axios from "axios";
-import { useCallback, useContext, useEffect, useState } from "react";
+import { useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { Outlet, useNavigate, useParams } from "react-router-dom";
 import "./MainPage.scss";
 import user_info from "../Context/Userdata";
@@ -14,6 +14,7 @@ import MainEventsPanel from "./components/MainEventsPanel";
 import MainHero from "./components/MainHero";
 import MainQuickLinks from "./components/MainQuickLinks";
 import MainRightPanel from "./components/MainRightPanel";
+import { MainPet } from "./components/MainRightPanel";
 import MainSidebar from "./components/MainSidebar";
 import MainTopBar from "./components/MainTopBar";
 import baseprofile from "../assets/images/baseimg.png";
@@ -47,9 +48,9 @@ type ChatNoti = {
 };
 
 const MainPage = () => {
-  const [nickName, setNickName] = useState("");
-  const [profile, setProfile] = useState("");
-  const [id, setId] = useState("");
+  const [nickName, setNickName] = useState(() => localStorage.getItem("nickname") || "");
+  const [profile, setProfile] = useState(() => localStorage.getItem("profile_img") || "");
+  const [id, setId] = useState(() => localStorage.getItem("id") || "");
   const [content, setContent] = useState<string[]>([]);
   const [contentitem, setContentitem] = useState(true);
   const [isloading, setIsloading] = useState(false);
@@ -59,21 +60,41 @@ const MainPage = () => {
   const [noti, setNoti] = useState<NotiKind>();
   const [modal, setModal] = useState(false);
   const [searchKeyword, setSearchKeyword] = useState("");
+  const [communityGuideOpen, setCommunityGuideOpen] = useState(false);
+  const [pets, setPets] = useState<MainPet[]>([]);
 
   const navigate = useNavigate();
   const loginInfo = useContext(user_info);
+  const loginInfoRef = useRef(loginInfo);
   const param = useParams();
+
+  useEffect(() => {
+    loginInfoRef.current = loginInfo;
+  }, [loginInfo]);
 
   const displayName = nickName || "김아니";
   const profileImage = profile || baseprofile;
+  const resolvedDisplayName = nickName || loginInfo.UserNickName || localStorage.getItem("nickname") || "사용자";
   const chatCount = noti?.Chat?.length || 0;
+  const featuredContent = useMemo(() => {
+    if (content.length <= 1) return content;
+
+    const getScore = (item: unknown) => {
+      if (!item || typeof item !== "object") return 0;
+
+      const data = item as Record<string, unknown>;
+      return Number(data.favorite || 0) + Number(data.comment_cnt || 0);
+    };
+
+    return [...content].sort((prev, next) => getScore(next) - getScore(prev)).slice(0, 1);
+  }, [content]);
 
   const refreshMain = useCallback(() => {
     setIsloading(true);
     setIsready(false);
 
     const accessToken = localStorage.getItem("a_id") || "";
-    const userId = localStorage.getItem("id") || id;
+    const userId = localStorage.getItem("id") || "";
 
     if (!userId) {
       setIsloading(false);
@@ -103,12 +124,17 @@ const MainPage = () => {
 
           setNoti(data.Noti);
           setContent(data.content_info || []);
+          setPets(data.pets || []);
           setNickName(data.nickname || "");
           setProfile(nextProfile);
           setId(data.id || "");
           setContentitem(true);
-          loginInfo.addprofile(nextProfile);
-          loginInfo.addeNickName(data.nickname || "");
+          localStorage.setItem("id", data.id || userId);
+          localStorage.setItem("nickname", data.nickname || "");
+          localStorage.setItem("profile_img", nextProfile);
+          loginInfoRef.current.addid(data.id || userId);
+          loginInfoRef.current.addprofile(nextProfile);
+          loginInfoRef.current.addeNickName(data.nickname || "");
         }
       })
       .catch((error) => {
@@ -133,7 +159,7 @@ const MainPage = () => {
         setIsloading(false);
         setIsready(true);
       });
-  }, [id, loginInfo, navigate]);
+  }, [navigate]);
 
   useEffect(() => {
     if (param.userid) {
@@ -153,7 +179,7 @@ const MainPage = () => {
   };
 
   const handleChat = () => {
-    loginInfo.addeNickName(nickName);
+    loginInfo.addeNickName(resolvedDisplayName);
     loginInfo.addprofile(profileImage);
     navigate(`/main/Chat/${id}`);
   };
@@ -163,7 +189,20 @@ const MainPage = () => {
   };
 
   const handleUpload = () => {
-    setModal(true);
+    navigate("/pets/register");
+  };
+
+  const handlePetClick = (pet: MainPet) => {
+    navigate(`/pets/${pet.petId}`, {
+      state: {
+        pet: {
+          imageUrl: pet.profileImageUrl || undefined,
+          name: pet.name,
+          categoryName: pet.categoryName,
+          breedName: pet.breedName || undefined,
+        },
+      },
+    });
   };
 
   const handleModalClose = () => {
@@ -179,6 +218,14 @@ const MainPage = () => {
     setIsloading(false);
   };
 
+  const handleCommunityActionGuide = () => {
+    setCommunityGuideOpen(true);
+  };
+
+  const handleCommunityGuideClose = () => {
+    setCommunityGuideOpen(false);
+  };
+
   return (
     <WebSocketAlarm_Provider>
       <WebSocker_Provider>
@@ -188,7 +235,7 @@ const MainPage = () => {
           <MainTopBar
             logo={petBuddyLogo}
             profileImage={profileImage}
-            displayName={displayName}
+            displayName={resolvedDisplayName}
             searchKeyword={searchKeyword}
             chatCount={chatCount}
             onSearchChange={setSearchKeyword}
@@ -202,7 +249,7 @@ const MainPage = () => {
             <MainSidebar isReady={isready} onMenuClick={refreshMain} onSupportClick={refreshMain} />
 
             <section className="MainPage_content">
-              <MainHero displayName={displayName} onAddPet={handleUpload} onHealthClick={refreshMain} />
+              <MainHero displayName={resolvedDisplayName} onHealthClick={refreshMain} />
               <MainQuickLinks onAction={refreshMain} />
 
               <div className="MainPage_centerGrid">
@@ -210,12 +257,14 @@ const MainPage = () => {
                   {contentitem && (
                     <MainContentsx
                       img={profileImage}
-                      nickname={displayName}
-                      content={content}
+                      nickname={resolvedDisplayName}
+                      content={featuredContent}
                       openmodal={modal}
                       onload={handleDataLoaded}
                       onclose={handleModalClose}
                       onDisActive={handleContentDisActive}
+                      summaryMode
+                      onSummaryAction={handleCommunityActionGuide}
                     />
                   )}
                   <Outlet />
@@ -226,11 +275,32 @@ const MainPage = () => {
               <MainCareBanner onAction={refreshMain} />
             </section>
 
-            <MainRightPanel onAction={refreshMain} />
+            <MainRightPanel onAction={refreshMain} onAddPet={handleUpload} onPetClick={handlePetClick} pets={pets} />
           </div>
 
           {isloading && <div className="MainPage_loading">로딩 중...</div>}
           {isAlarm && <AlarmMain AlarmData={noti} />}
+          {communityGuideOpen && (
+            <div className="MainPage_policyModalBackdrop" role="presentation" onClick={handleCommunityGuideClose}>
+              <div
+                className="MainPage_policyModal"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="MainPagePolicyTitle"
+                onClick={(event) => event.stopPropagation()}
+              >
+                <h2 id="MainPagePolicyTitle">커뮤니티 피드로 이동하시겠습니까?</h2>
+                <p>
+                  메인 화면의 대표 피드에서는 이미지 슬라이드만 사용할 수 있어요.
+                  좋아요와 댓글은 커뮤니티 피드 페이지에서 이용해주세요.
+                </p>
+                <div>
+                  <button type="button" className="ghost" onClick={handleCommunityGuideClose}>취소</button>
+                  <button type="button" onClick={handleCommunityGuideClose}>확인</button>
+                </div>
+              </div>
+            </div>
+          )}
         </main>
       </WebSocker_Provider>
     </WebSocketAlarm_Provider>

@@ -1,25 +1,24 @@
 import { FaChevronRight } from "react-icons/fa6";
-import dogImage from "../../assets/images/landing_generated/pet_thumb_dog.png";
-import catImage from "../../assets/images/landing_generated/pet_thumb_cat.png";
-import rabbitImage from "../../assets/images/landing_generated/pet_thumb_rabbit.png";
 import birdImage from "../../assets/images/landing_generated/pet_thumb_bird.png";
 import lizardImage from "../../assets/images/landing_generated/pet_thumb_bearded_dragon.png";
 import hamsterImage from "../../assets/images/landing_generated/pet_thumb_hamster.png";
-import beetleImage from "../../assets/images/landing_generated/pet_thumb_arthropod.png";
+
+export type MainPet = {
+  petId: string;
+  name: string;
+  profileImageUrl?: string | null;
+  categoryName: string;
+  breedName?: string | null;
+  birthDate?: string | null;
+  estimatedAge?: number | null;
+};
 
 type MainRightPanelProps = {
   onAction: () => void;
+  onAddPet: () => void;
+  onPetClick: (pet: MainPet) => void;
+  pets: MainPet[];
 };
-
-const pets = [
-  { name: "행복이", type: "강아지", detail: "5살 · 골든 리트리버", image: dogImage },
-  { name: "냥냥이", type: "고양이", detail: "3살 · 코리안 숏헤어", image: catImage },
-  { name: "초코", type: "토끼", detail: "2살 · 네덜란드 드워프", image: rabbitImage },
-  { name: "로이", type: "조류", detail: "1살 · 코뉴어", image: birdImage },
-  { name: "레오", type: "파충류", detail: "2살 · 비어디드 드래곤", image: lizardImage },
-  { name: "톰", type: "소동물", detail: "1살 · 골든 햄스터", image: hamsterImage },
-  { name: "장수", type: "곤충", detail: "성체 · 넓적사슴벌레", image: beetleImage },
-];
 
 const recommendations = [
   { title: "모든 동물을 위한 영양 가이드", category: "건강 정보", image: hamsterImage },
@@ -27,7 +26,21 @@ const recommendations = [
   { title: "조류의 언어와 행동 이해하기", category: "케어 노하우", image: birdImage },
 ];
 
-const MainRightPanel = ({ onAction }: MainRightPanelProps) => {
+const getAgeLabel = (birthDate?: string | null, estimatedAge?: number | null) => {
+  if (birthDate) {
+    const date = new Date(`${birthDate.replace(/\./g, "-")}T00:00:00`);
+    if (!Number.isNaN(date.getTime())) {
+      const today = new Date();
+      let age = today.getFullYear() - date.getFullYear();
+      if (today.getMonth() < date.getMonth() || (today.getMonth() === date.getMonth() && today.getDate() < date.getDate())) age -= 1;
+      return `만 ${Math.max(age, 0)}세`;
+    }
+  }
+
+  return estimatedAge === null || estimatedAge === undefined ? "나이 미입력" : `추정 ${estimatedAge}살`;
+};
+
+const MainRightPanel = ({ onAction, onAddPet, onPetClick, pets }: MainRightPanelProps) => {
   return (
     <aside className="MainPage_rightPanel">
       <section className="MainPage_sideCard MainPage_myPets">
@@ -38,20 +51,24 @@ const MainRightPanel = ({ onAction }: MainRightPanelProps) => {
             <FaChevronRight aria-hidden="true" />
           </button>
         </div>
+        <button type="button" className="MainPage_addPetInline" onClick={onAddPet}>
+          + 반려동물 추가
+        </button>
         <div className="MainPage_petList">
+          {pets.length === 0 && <p className="MainPage_emptyPets">등록된 반려동물이 없어요.</p>}
           {pets.map((pet) => (
-            <button type="button" key={pet.name} onClick={onAction}>
-              <img src={pet.image} alt="" />
+            <button type="button" key={pet.petId} onClick={() => onPetClick(pet)}>
+              {pet.profileImageUrl ? <img src={pet.profileImageUrl} alt="" loading="lazy" decoding="async" /> : <span className="MainPage_petAvatar" aria-hidden="true">{pet.name.slice(0, 1)}</span>}
               <span>
                 <strong>{pet.name}</strong>
-                <small>{pet.detail}</small>
+                <small>{getAgeLabel(pet.birthDate, pet.estimatedAge)} · {pet.breedName || "품종 미입력"}</small>
               </span>
-              <em>{pet.type}</em>
+              <em>{pet.categoryName}</em>
               <FaChevronRight aria-hidden="true" />
             </button>
           ))}
         </div>
-        <button type="button" className="MainPage_morePets" onClick={onAction}>+ 더 많은 아이 보기</button>
+        {pets.length > 0 && <button type="button" className="MainPage_morePets" onClick={onAction}>+ 더 많은 아이 보기</button>}
       </section>
 
       <section className="MainPage_sideCard">

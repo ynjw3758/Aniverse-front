@@ -1,7 +1,6 @@
-﻿import { useEffect, useState } from "react";
-import moment from "moment";
-import { Cookies } from "react-cookie";
+import { useContext, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { FaPaw } from "react-icons/fa6";
 import "./LandingPage.scss";
 import PetBuddyLogo from "../assets/images/petbuddy_logo.svg";
 import HeroAnimalsImg from "../assets/images/petbuddy_landing_collage.png";
@@ -11,6 +10,9 @@ import LandingEventSection from "./LandingEventSection";
 import LandingGuideSection from "./LandingGuideSection";
 import LandingSharedFooter from "./LandingSharedFooter";
 import { serviceCategories } from "./landingData";
+import { api } from "../API/Api";
+import user_info from "../Context/Userdata";
+import baseprofile from "../assets/images/baseimg.png";
 
 type LandingTab = "service" | "feature" | "community" | "event" | "guide";
 
@@ -24,43 +26,74 @@ const navItems: Array<{ key: LandingTab; label: string }> = [
 
 const LandingPage: React.FC = () => {
   const [login, setLogin] = useState(false);
-  const [acctime, setAcctime] = useState(false);
   const [activeTab, setActiveTab] = useState<LandingTab>("service");
   const navigate = useNavigate();
-  const cookies = new Cookies();
+  const loginInfo = useContext(user_info);
 
   useEffect(() => {
-    const allCookies = cookies.getAll();
-    Object.entries(allCookies).forEach(([key, value]) => {
-      if (key === "p_exp" && value) setAcctime(true);
-    });
+    const checkSession = async () => {
+      const userId = localStorage.getItem("id");
+      if (!userId) {
+        setLogin(false);
+        return;
+      }
 
-    const exp = localStorage.getItem("p_exp");
-    if (exp && exp !== "null") setAcctime(true);
+      try {
+        const response = await api.post(
+          "/gateway/api-proxy",
+          {
+            service: "common",
+            endpoint: "main/refresh-main",
+            method: "GET",
+            body: { id: userId },
+          },
+          { withCredentials: true },
+        );
+
+        const isLoggedIn = response.status === 200 || response.status === 201;
+        setLogin(isLoggedIn);
+
+        if (isLoggedIn) {
+          const data = response.data.data;
+          const nextProfile = data.profile_img && data.profile_img !== "null" ? data.profile_img : baseprofile;
+          const nextNickname = data.nickname || "";
+
+          loginInfo.addid(data.id || userId);
+          loginInfo.addprofile(nextProfile);
+          loginInfo.addeNickName(nextNickname);
+          localStorage.setItem("id", data.id || userId);
+          localStorage.setItem("profile_img", nextProfile);
+          localStorage.setItem("nickname", nextNickname);
+        }
+      } catch {
+        setLogin(false);
+      }
+    };
+
+    checkSession();
   }, []);
-
-  useEffect(() => {
-    if (!acctime) return;
-
-    const exp = localStorage.getItem("p_exp");
-    const expNumber = Number(exp);
-
-    if (!Number.isFinite(expNumber)) {
-      setLogin(false);
-      return;
-    }
-
-    const date = new Date(expNumber * 1000);
-    const dates = moment(date).format("YYYY-MM-DD HH:mm");
-    setLogin(moment(dates).diff(moment()) > 0);
-  }, [acctime]);
 
   const sign = () => navigate("/sign");
   const goLogin = () => navigate("/login");
-  const startHandler = () => navigate("/");
-  const browseCommunity = () => navigate("/explore");
+  const goMain = () => navigate("/main");
+  const startHandler = () => {
+    if (login) {
+      goMain();
+      return;
+    }
 
-  const primaryAction = login ? startHandler : sign;
+    navigate("/");
+  };
+  const browseCommunity = () => {
+    if (login || localStorage.getItem("id")) {
+      navigate("/main");
+      return;
+    }
+
+    navigate("/explore");
+  };
+
+  const primaryAction = login ? goMain : sign;
 
   const renderTabContent = () => {
     if (activeTab === "feature") return <LandingFeatureSection onPrimaryAction={primaryAction} />;
@@ -122,7 +155,9 @@ const LandingPage: React.FC = () => {
               alt="다양한 반려동물이 함께 있는 Aniverse 소개 이미지"
             />
             <span className="PetLanding_Bubble heart">♥</span>
-            <span className="PetLanding_Bubble paw">Paw</span>
+            <span className="PetLanding_Bubble paw" aria-hidden="true">
+              <FaPaw />
+            </span>
           </div>
         </div>
 
@@ -179,8 +214,8 @@ const LandingPage: React.FC = () => {
                 </button>
               </>
             ) : (
-              <button type="button" className="solid" onClick={startHandler}>
-                시작하기
+              <button type="button" className="solid" onClick={goMain}>
+                메인으로
               </button>
             )}
           </div>

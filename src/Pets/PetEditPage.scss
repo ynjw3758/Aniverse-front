@@ -1,0 +1,69 @@
+.PetEditPage { min-height: calc(100vh - 78px); color: #172033; background: radial-gradient(circle at 4% 8%, #fff0f3 0, transparent 20%), #fffaf8; }
+.PetEditPage *, .PetEditPage *::before, .PetEditPage *::after { box-sizing: border-box; }
+.PetEditPage button, .PetEditPage input, .PetEditPage textarea, .PetEditPage select { font: inherit; }
+.PetEditPage button { cursor: pointer; }
+.PetEditPage_Shell { width: min(1024px, calc(100% - 48px)); margin: 0 auto; padding: 30px 0 96px; }
+.PetEditPage_Back { display: inline-flex; align-items: center; gap: 8px; padding: 4px 0; border: 0; background: transparent; color: #44516a; font-size: .9rem; font-weight: 800; }
+.PetEditPage_Back:hover { color: #ed4267; }
+.PetEditPage_PageTitle { margin: 13px 0 20px; }
+.PetEditPage_PageTitle h1, .PetEditPage_FormCard h2, .PetEditPage_ImageInfo h2 { margin: 0; color: #172033; letter-spacing: 0; }
+.PetEditPage_PageTitle h1 { font-size: 1.85rem; }
+.PetEditPage_PageTitle p, .PetEditPage_FormCard header p, .PetEditPage_ImageInfo p { margin: 7px 0 0; color: #667085; font-size: .94rem; }
+.PetEditPage_ImageCard, .PetEditPage_FormCard { border: 1px solid #f3dfe3; border-radius: 18px; background: #fff; box-shadow: 0 12px 28px rgba(23,32,51,.035); }
+.PetEditPage_ImageCard { display: flex; align-items: center; gap: 30px; padding: 22px 52px; }
+.PetEditPage_ImageWrap { position: relative; display: grid; flex: 0 0 auto; place-items: center; width: 128px; height: 128px; overflow: hidden; border-radius: 50%; background: #fff1f4; color: #ff4f73; font-size: 2rem; }
+.PetEditPage_ImageWrap img { width: 100%; height: 100%; object-fit: cover; }
+.PetEditPage_ImageWrap span { position: absolute; right: 2px; bottom: 4px; display: grid; place-items: center; width: 35px; height: 35px; border: 3px solid #fff; border-radius: 50%; background: #172033; color: #fff; font-size: .8rem; }
+.PetEditPage_ImageInfo { min-width: 0; }
+.PetEditPage_ImageInfo h2 { font-size: 1.1rem; }
+.PetEditPage_ImageInfo > div { display: flex; flex-wrap: wrap; gap: 10px; margin: 15px 0 8px; }
+.PetEditPage_ImageInfo small, .PetEditPage_BasicGrid small { color: #8790a1; font-size: .74rem; font-weight: 650; }
+.PetEditPage_OutlineButton, .PetEditPage_SecondaryButton { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 0 20px; border: 1px solid #f4bdc9; border-radius: 8px; background: #fff; color: #ef4067; font-size: .86rem; font-weight: 800; cursor: pointer; }
+.PetEditPage_SecondaryButton { border-color: #e4e8ee; color: #667085; }
+.PetEditPage .PetEditPage_HiddenFileInput { position: fixed; width: 1px; min-width: 0; height: 1px; min-height: 0; padding: 0; overflow: hidden; border: 0; opacity: 0; pointer-events: none; }
+.PetEditPage_FormCard { position: relative; isolation: isolate; margin-top: 14px; padding: 25px; }
+.PetEditPage_FormCard header { margin-bottom: 21px; }
+.PetEditPage_FormCard h2 { font-size: 1.2rem; }
+.PetEditPage_BasicGrid, .PetEditPage_SpeciesGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 19px 28px; }
+.PetEditPage_BasicGrid label, .PetEditPage_SpeciesField, .PetEditPage_BasicGrid fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.PetEditPage_BasicGrid label > span, .PetEditPage_SpeciesField > span, .PetEditPage_BasicGrid legend, .PetEditPage_SpeciesField legend { display: block; margin-bottom: 8px; color: #344054; font-size: .88rem; font-weight: 800; }
+.PetEditPage em { color: #ff4f73; font-style: normal; }
+.PetEditPage input, .PetEditPage textarea, .PetEditPage select { width: 100%; border: 1px solid #dfe5ee; border-radius: 8px; outline: none; background: #fff; color: #263247; font-size: .9rem; font-weight: 650; }
+.PetEditPage input, .PetEditPage select { height: 42px; padding: 0 12px; }
+.PetEditPage textarea { min-height: 76px; padding: 12px; resize: vertical; line-height: 1.5; }
+.PetEditPage input:focus, .PetEditPage textarea:focus, .PetEditPage select:focus { border-color: #ff8ca2; box-shadow: 0 0 0 3px rgba(255,79,115,.1); }
+.PetEditPage_BasicGrid small { display: flex; align-items: center; gap: 5px; margin-top: 6px; }
+.PetEditPage_BasicGrid small svg { color: #4285f4; }
+.PetEditPage_SubInput { margin-top: 7px; }
+.PetEditPage_UnitInput { display: flex; align-items: stretch; width: 100%; }
+.PetEditPage_UnitInput input { min-width: 0; border-radius: 8px 0 0 8px; }
+.PetEditPage_UnitInput b { display: grid; place-items: center; min-width: 44px; border: 1px solid #dfe5ee; border-left: 0; border-radius: 0 8px 8px 0; background: #f8fafc; color: #667085; font-size: .84rem; }
+.PetEditPage_Segmented { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 1px solid #dfe5ee; border-radius: 8px; overflow: hidden; }
+.PetEditPage_Segmented button { min-height: 42px; padding: 0 8px; border: 0; border-right: 1px solid #edf0f4; background: #fff; color: #667085; font-size: .86rem; font-weight: 750; }
+.PetEditPage_Segmented button:last-child { border-right: 0; }
+.PetEditPage_Segmented button.active { background: #fff4f6; color: #ee3f67; box-shadow: inset 0 0 0 1px #ff8aa2; }
+.PetEditPage_Description { grid-column: 1 / -1; position: relative; }
+.PetEditPage_Description small { position: absolute; right: 12px; bottom: 10px; }
+.PetEditPage_SpeciesGrid { align-items: start; }
+.PetEditPage_SpeciesFieldFull { grid-column: 1 / -1; }
+.PetEditPage_CompoundField { margin: 0; padding: 0; border: 0; }
+.PetEditPage_CompoundField legend { margin-bottom: 8px; padding: 0; color: #344054; font-size: .88rem; font-weight: 800; }
+.PetEditPage_CompoundInputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
+.PetEditPage_CompoundInputs label { min-width: 0; }
+.PetEditPage_CompoundInputs label > span { display: block; margin-bottom: 5px; color: #7a8495; font-size: .73rem; font-weight: 800; }
+.PetEditPage_CompoundInputs label > div { position: relative; }
+.PetEditPage_CompoundInputs input, .PetEditPage_CompoundInputs select { padding-right: 30px; }
+.PetEditPage_CompoundInputs b { position: absolute; top: 50%; right: 10px; transform: translateY(-50%); color: #98a2b3; font-size: .72rem; font-weight: 800; pointer-events: none; }
+.PetEditPage_InlineStatus { margin: 0; padding: 24px 0; color: #667085; font-size: .9rem; text-align: center; }
+.PetEditPage_Actions { position: sticky; bottom: 0; display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; padding: 16px 0; background: linear-gradient(to bottom, rgba(255,250,248,0), #fffaf8 24%); }
+.PetEditPage_Actions button { min-width: 144px; height: 44px; border-radius: 8px; font-size: .9rem; font-weight: 850; }
+.PetEditPage_Cancel { border: 1px solid #dfe5ee; background: #fff; color: #667085; }
+.PetEditPage_Actions > div { display: grid; gap: 4px; text-align: center; }
+.PetEditPage_Save { border: 0; background: #ff4f73; color: #fff; }
+.PetEditPage_Save:disabled { cursor: not-allowed; background: #f3a7b6; }
+.PetEditPage_Actions small { color: #8a93a3; font-size: .7rem; }
+.PetEditPage_Status { width: min(480px, calc(100% - 48px)); margin: 0 auto; padding: 84px 0; color: #667085; text-align: center; }
+.PetEditPage_StatusError p { margin-bottom: 18px; }
+.PetEditPage_StatusError button { border: 0; background: transparent; color: #ef4067; font-weight: 800; }
+@media (max-width: 700px) { .PetEditPage_Shell { width: min(100% - 32px, 560px); padding-top: 22px; } .PetEditPage_ImageCard { align-items: flex-start; padding: 22px; } .PetEditPage_ImageWrap { width: 92px; height: 92px; } .PetEditPage_BasicGrid, .PetEditPage_SpeciesGrid { grid-template-columns: 1fr; gap: 18px; } .PetEditPage_Description, .PetEditPage_SpeciesFieldFull { grid-column: auto; } }
+@media (max-width: 460px) { .PetEditPage_ImageCard { display: block; } .PetEditPage_ImageInfo { margin-top: 16px; } .PetEditPage_FormCard { padding: 20px; } .PetEditPage_Actions { justify-content: stretch; } .PetEditPage_Actions > *, .PetEditPage_Actions button { flex: 1; min-width: 0; } }

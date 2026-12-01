@@ -1,0 +1,1188 @@
+.PetRegisterPage {
+  --pet-primary: #ff4f75;
+  --pet-primary-soft: #fff0f4;
+  --pet-text: #172033;
+  --pet-muted: #748094;
+  --pet-line: #eceff5;
+  min-height: 100vh;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 22% 12%, rgba(255, 79, 117, 0.12), transparent 28%),
+    linear-gradient(135deg, #fffaf7 0%, #ffffff 48%, #fff5f7 100%);
+  color: var(--pet-text);
+  font-family: "Pretendard", "Noto Sans KR", "Segoe UI", sans-serif;
+  box-sizing: border-box;
+}
+
+.PetRegisterPage *,
+.PetRegisterPage *::before,
+.PetRegisterPage *::after {
+  box-sizing: border-box;
+}
+
+.PetRegisterPage button,
+.PetRegisterPage input,
+.PetRegisterPage textarea,
+.PetRegisterPage select {
+  font-family: inherit;
+}
+
+.PetRegisterPage button {
+  border: 0;
+  cursor: pointer;
+}
+
+.PetRegisterPage_Header {
+  width: min(100%, 1180px);
+  height: 54px;
+  margin: 0 auto 18px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+
+.PetRegisterPage_Header button {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  background: transparent;
+  color: #536072;
+  font-size: 0.88rem;
+  font-weight: 850;
+}
+
+.PetRegisterPage_Header strong {
+  font-size: 1.08rem;
+  font-weight: 950;
+}
+
+.PetRegisterPage_Header span {
+  justify-self: end;
+  color: var(--pet-muted);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.PetRegisterPage_Shell {
+  width: min(100%, 1180px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.PetRegisterPage_Summary,
+.PetRegisterPage_FormCard {
+  border: 1px solid var(--pet-line);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 20px 44px rgba(31, 41, 55, 0.07);
+}
+
+.PetRegisterPage_Summary {
+  position: sticky;
+  top: 24px;
+  padding: 22px;
+}
+
+.PetRegisterPage_ImagePicker {
+  position: relative;
+  width: 156px;
+  height: 156px;
+  margin: 0 auto 18px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px dashed #ffc2d0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #fff7f8, #fff);
+  color: var(--pet-primary);
+  cursor: pointer;
+}
+
+.PetRegisterPage_ImagePicker input {
+  display: none;
+}
+
+.PetRegisterPage_ImagePicker img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.PetRegisterPage_ImagePicker svg {
+  width: 28px;
+  height: 28px;
+}
+
+.PetRegisterPage_ImagePicker span {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--pet-primary);
+  font-size: 0.72rem;
+  font-weight: 950;
+  white-space: nowrap;
+}
+
+.PetRegisterPage_Summary h1 {
+  margin: 0;
+  text-align: center;
+  font-size: 1.42rem;
+  font-weight: 950;
+}
+
+.PetRegisterPage_Summary p {
+  margin: 8px 0 20px;
+  color: var(--pet-muted);
+  text-align: center;
+  font-size: 0.86rem;
+  font-weight: 750;
+}
+
+.PetRegisterPage_Stepper {
+  display: grid;
+  gap: 12px;
+}
+
+.PetRegisterPage_Step {
+  min-height: 48px;
+  padding: 10px;
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  border-radius: 8px;
+  background: #f8f9fc;
+  color: #8993a4;
+  font-weight: 850;
+}
+
+.PetRegisterPage_Stepper b {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: #fff;
+  color: inherit;
+}
+
+.PetRegisterPage_Step.isActive {
+  background: var(--pet-primary-soft);
+  color: var(--pet-primary);
+}
+
+.PetRegisterPage_PrivacyNote {
+  margin-top: 16px;
+  padding: 14px;
+  border: 1px solid #f3dfe3;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #fff7f3, #fff);
+}
+
+.PetRegisterPage_PrivacyNote strong {
+  display: block;
+  margin-bottom: 6px;
+  color: #172033;
+  font-size: 0.86rem;
+  font-weight: 950;
+}
+
+.PetRegisterPage_PrivacyNote p {
+  margin: 0;
+  color: #667085;
+  text-align: left;
+  font-size: 0.78rem;
+  font-weight: 750;
+  line-height: 1.55;
+}
+
+.PetRegisterPage_FormCard {
+  position: relative;
+  padding: 24px;
+}
+
+.PetRegisterPage_ImageLoadingOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  border-radius: inherit;
+  background: rgba(255, 255, 255, 0.84);
+  color: var(--pet-primary);
+  font-size: 0.9rem;
+  font-weight: 850;
+  backdrop-filter: blur(2px);
+}
+
+.PetRegisterPage_ImageStatus,
+.PetRegisterPage_ImageError {
+  margin: 10px 0 0;
+  font-size: 0.75rem;
+  font-weight: 750;
+  line-height: 1.45;
+}
+
+.PetRegisterPage_ImageStatus { color: #667085; }
+.PetRegisterPage_ImageError { color: #e43f63; }
+
+.PetRegisterPage_FormTitle {
+  margin-bottom: 20px;
+}
+
+.PetRegisterPage_FormTitle span {
+  display: inline-flex;
+  margin-bottom: 8px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--pet-primary-soft);
+  color: var(--pet-primary);
+  font-size: 0.74rem;
+  font-weight: 950;
+}
+
+.PetRegisterPage_FormTitle h2 {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 950;
+}
+
+.PetRegisterPage_FormTitle p {
+  margin: 8px 0 0;
+  color: var(--pet-muted);
+  font-size: 0.9rem;
+  font-weight: 750;
+}
+
+.PetRegisterPage_SpeciesGrid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.PetRegisterPage_SpeciesButton {
+  min-height: 102px;
+  padding: 10px 6px 9px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--pet-line);
+  border-radius: 8px;
+  background: #fff;
+  color: #2d3748;
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+
+.PetRegisterPage_SpeciesButton.isSelected {
+  border-color: var(--pet-primary);
+  background: #fff7f9;
+  color: var(--pet-primary);
+  box-shadow: 0 10px 24px rgba(255, 79, 117, 0.12);
+}
+
+.PetRegisterPage_SpeciesButton:disabled:not(.isSelected) {
+  opacity: 0.36;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.PetRegisterPage_SpeciesButton.isSelected {
+  cursor: pointer;
+}
+
+.PetRegisterPage_SpeciesGrid img {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  object-fit: cover;
+  box-shadow: 0 8px 18px rgba(17, 24, 39, 0.08);
+}
+
+.PetRegisterPage_FieldGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.PetRegisterPage_Field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.PetRegisterPage_Field > span {
+  color: #2a3445;
+  font-size: 0.86rem;
+  font-weight: 900;
+}
+
+.PetRegisterPage_CompoundField {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.PetRegisterPage_CompoundField legend {
+  margin-bottom: 8px;
+  padding: 0;
+  color: #2a3445;
+  font-size: 0.86rem;
+  font-weight: 900;
+}
+
+.PetRegisterPage_CompoundInputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+}
+
+.PetRegisterPage_CompoundInputs label {
+  min-width: 0;
+}
+
+.PetRegisterPage_CompoundInputs label > span {
+  display: block;
+  margin-bottom: 5px;
+  color: #7a8495;
+  font-size: 0.73rem;
+  font-weight: 800;
+}
+
+.PetRegisterPage_CompoundInputs label > div {
+  position: relative;
+}
+
+.PetRegisterPage_CompoundInputs input,
+.PetRegisterPage_CompoundInputs select {
+  min-width: 0;
+  padding-right: 27px;
+}
+
+.PetRegisterPage_CompoundInputs small {
+  position: absolute;
+  top: 50%;
+  right: 9px;
+  transform: translateY(-50%);
+  color: #98a2b3;
+  font-size: 0.72rem;
+  font-weight: 800;
+  pointer-events: none;
+}
+
+.PetRegisterPage_CompoundField > p {
+  margin: 2px 0 0;
+  color: #8a94a6;
+  font-size: 0.73rem;
+  font-weight: 650;
+}
+
+.PetRegisterPage_Field em {
+  margin-left: 3px;
+  color: var(--pet-primary);
+  font-style: normal;
+}
+
+.PetRegisterPage_Field input,
+.PetRegisterPage_Field textarea,
+.PetRegisterPage_Field select,
+.PetRegisterPage_InputWithUnit {
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid #e4e8f0;
+  border-radius: 8px;
+  background: #fff;
+  color: #263142;
+  font-size: 0.9rem;
+  font-weight: 750;
+  outline: none;
+}
+
+.PetRegisterPage_Field input,
+.PetRegisterPage_Field textarea,
+.PetRegisterPage_Field select {
+  padding: 0 13px;
+}
+
+.PetRegisterPage_Field textarea {
+  min-height: 104px;
+  padding-top: 12px;
+  resize: vertical;
+}
+
+.PetRegisterPage_InputWithUnit {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.PetRegisterPage_InputWithUnit input {
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+}
+
+.PetRegisterPage_InputWithUnit small,
+.PetRegisterPage_InputWithUnit svg {
+  position: absolute;
+  right: 13px;
+  color: #98a2b3;
+  font-weight: 900;
+  pointer-events: none;
+}
+
+.PetRegisterPage_BreedField {
+  position: relative;
+}
+
+.PetRegisterPage_BreedCombobox {
+  position: relative;
+}
+
+.PetRegisterPage_BreedCombobox input {
+  padding-right: 42px;
+}
+
+.PetRegisterPage_BreedClear {
+  position: absolute;
+  top: 50%;
+  right: 11px;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  transform: translateY(-50%);
+  border-radius: 999px;
+  background: #f4f6fa;
+  color: #8a94a6;
+}
+
+.PetRegisterPage_BreedClear svg {
+  width: 12px;
+  height: 12px;
+}
+
+.PetRegisterPage_BreedDropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  max-height: 286px;
+  overflow: auto;
+  padding: 8px;
+  border: 1px solid #e4e8f0;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 18px 38px rgba(31, 41, 55, 0.13);
+}
+
+.PetRegisterPage_BreedDropdown button {
+  width: 100%;
+  min-height: 54px;
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3px;
+  border-radius: 8px;
+  background: transparent;
+  color: #263142;
+  text-align: left;
+}
+
+.PetRegisterPage_BreedDropdown button:hover {
+  background: #fff7f9;
+}
+
+.PetRegisterPage_BreedDropdown strong {
+  font-size: 0.88rem;
+  font-weight: 900;
+}
+
+.PetRegisterPage_BreedDropdown small {
+  color: #8a94a6;
+  font-size: 0.78rem;
+  font-weight: 750;
+}
+
+.PetRegisterPage_BreedCustomOption {
+  margin-top: 4px;
+  border-top: 1px solid #f0f2f6;
+  color: var(--pet-primary) !important;
+}
+
+.PetRegisterPage_BreedState {
+  margin: 0;
+  padding: 12px 10px;
+  color: #8a94a6;
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+.PetRegisterPage_Segments {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.PetRegisterPage_SegmentButton {
+  min-height: 46px;
+  border: 1px solid #e4e8f0;
+  border-radius: 8px;
+  background: #fff;
+  color: #667085;
+  font-weight: 900;
+}
+
+.PetRegisterPage_SegmentButton.isSelected {
+  border-color: var(--pet-primary);
+  background: var(--pet-primary-soft);
+  color: var(--pet-primary);
+}
+
+.PetRegisterPage_ConfirmLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 18px;
+  align-items: start;
+}
+
+.PetRegisterPage_ConfirmColumn {
+  display: grid;
+  gap: 16px;
+}
+
+.PetRegisterPage_ConfirmCard,
+.PetRegisterPage_ProfilePreview {
+  border: 1px solid #f3dfe3;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 16px 34px rgba(31, 41, 55, 0.07);
+}
+
+.PetRegisterPage_ConfirmCard {
+  padding: 18px;
+}
+
+.PetRegisterPage_ConfirmCardTitle {
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.PetRegisterPage_ConfirmCardTitle strong {
+  color: #172033;
+  font-size: 1rem;
+  font-weight: 950;
+}
+
+.PetRegisterPage_ConfirmCardTitle span {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--pet-primary-soft);
+  color: var(--pet-primary);
+  font-size: 0.72rem;
+  font-weight: 950;
+}
+
+.PetRegisterPage_ConfirmList {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.PetRegisterPage_ConfirmList div {
+  min-height: 58px;
+  padding: 12px;
+  border: 1px solid #f0e5e8;
+  border-radius: 14px;
+  background: #fffaf8;
+}
+
+.PetRegisterPage_ConfirmList dt {
+  margin-bottom: 5px;
+  color: #8a94a6;
+  font-size: 0.75rem;
+  font-weight: 850;
+}
+
+.PetRegisterPage_ConfirmList dd {
+  margin: 0;
+  color: #172033;
+  font-size: 0.9rem;
+  font-weight: 900;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+
+.PetRegisterPage_ProfilePreview {
+  padding: 18px;
+  background: linear-gradient(180deg, #fff 0%, #fffaf8 100%);
+}
+
+.PetRegisterPage_ProfilePreviewHero {
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+}
+
+.PetRegisterPage_ProfilePreviewHero img {
+  width: 82px;
+  height: 82px;
+  border-radius: 24px;
+  object-fit: cover;
+  box-shadow: 0 12px 24px rgba(255, 79, 117, 0.13);
+}
+
+.PetRegisterPage_ProfilePreviewHero strong {
+  display: block;
+  color: #172033;
+  font-size: 1.22rem;
+  font-weight: 950;
+}
+
+.PetRegisterPage_ProfilePreviewHero p,
+.PetRegisterPage_ProfilePreviewHero span {
+  display: block;
+  margin: 5px 0 0;
+  color: #667085;
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+.PetRegisterPage_ProfileTabs {
+  margin: 18px 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border-bottom: 1px solid #f0e5e8;
+}
+
+.PetRegisterPage_ProfileTabs span {
+  padding: 0 0 10px;
+  color: #8a94a6;
+  text-align: center;
+  font-size: 0.76rem;
+  font-weight: 900;
+}
+
+.PetRegisterPage_ProfileTabs .isActive {
+  color: var(--pet-primary);
+  border-bottom: 2px solid var(--pet-primary);
+}
+
+.PetRegisterPage_ProfilePreviewGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.PetRegisterPage_ProfilePreviewGrid div {
+  min-height: 132px;
+  padding: 14px;
+  border: 1px solid #f0e5e8;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.PetRegisterPage_ProfilePreviewGrid span {
+  color: #8a94a6;
+  font-size: 0.76rem;
+  font-weight: 850;
+}
+
+.PetRegisterPage_ProfilePreviewGrid strong {
+  display: block;
+  margin: 12px 0 8px;
+  color: #172033;
+  font-size: 1.28rem;
+  font-weight: 950;
+}
+
+.PetRegisterPage_ProfilePreviewGrid p,
+.PetRegisterPage_ProfilePreviewNote {
+  margin: 0;
+  color: #667085;
+  font-size: 0.8rem;
+  font-weight: 750;
+  line-height: 1.55;
+}
+
+.PetRegisterPage_ProfilePreviewNote {
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--pet-primary-soft);
+  color: var(--pet-primary);
+  text-align: center;
+  font-weight: 900;
+}
+
+.PetRegisterPage_Actions {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.PetRegisterPage_Actions button {
+  min-height: 48px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--pet-primary), #ff7792);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 950;
+}
+
+.PetRegisterPage_Actions button.ghost {
+  border: 1px solid #e7eaf1;
+  background: #fff;
+  color: #667085;
+}
+
+.PetRegisterPage_Actions button:not(.ghost) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.PetRegisterPage_Actions button:disabled {
+  cursor: not-allowed;
+  background: #dce1e9;
+  color: #9aa3b3;
+  box-shadow: none;
+}
+
+.PetRegisterPage_SubmitWrap {
+  display: grid;
+  gap: 7px;
+}
+
+.PetRegisterPage_SubmitWrap small {
+  color: #98a2b3;
+  text-align: center;
+  font-size: 0.76rem;
+  font-weight: 850;
+}
+
+.PetRegisterPage_Complete {
+  position: relative;
+  padding: 0 24px 48px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 1% 65%, rgba(255, 79, 117, 0.1), transparent 18%),
+    radial-gradient(circle at 99% 33%, rgba(255, 79, 117, 0.08), transparent 17%),
+    linear-gradient(180deg, #fff 0%, #fffaf8 48%, #fff1f6 100%);
+}
+
+.PetRegisterPage_Complete::before,
+.PetRegisterPage_Complete::after {
+  content: "";
+  position: absolute;
+  border-radius: 999px;
+  background: rgba(255, 79, 117, 0.13);
+  pointer-events: none;
+}
+
+.PetRegisterPage_Complete::before {
+  width: 11px;
+  height: 11px;
+  left: 22%;
+  top: 27%;
+}
+
+.PetRegisterPage_Complete::after {
+  width: 16px;
+  height: 16px;
+  right: 24%;
+  top: 34%;
+  box-shadow:
+    66px 135px 0 rgba(255, 196, 120, 0.45),
+    -520px 70px 0 rgba(255, 79, 117, 0.45);
+}
+
+.PetRegisterPage_CompleteHeader {
+  position: relative;
+  z-index: 1;
+  width: calc(100% + 48px);
+  height: 62px;
+  margin: 0 -24px 46px;
+  padding: 0 32px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  border-bottom: 1px solid #f4e6e9;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(14px);
+}
+
+.PetRegisterPage_CompleteHeader button {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  color: #34415a;
+  font-size: 0.98rem;
+  font-weight: 850;
+}
+
+.PetRegisterPage_CompleteHeader strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #172033;
+  font-size: 1.02rem;
+  font-weight: 950;
+}
+
+.PetRegisterPage_CompleteHeader strong span {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ff4f75, #ed1970);
+  color: #fff;
+}
+
+.PetRegisterPage_CompleteShell {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 760px);
+  margin: 0 auto;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.PetRegisterPage_CompleteBadge {
+  width: 92px;
+  height: 92px;
+  margin-bottom: 16px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.9), transparent 28%),
+    linear-gradient(135deg, #fff0f5, #ffe4ec);
+  color: #e92870;
+  box-shadow: 0 18px 42px rgba(255, 79, 117, 0.15);
+}
+
+.PetRegisterPage_CompleteBadge svg {
+  width: 38px;
+  height: 38px;
+}
+
+.PetRegisterPage_CompleteEyebrow {
+  color: #ff2d68;
+  font-size: 1.02rem;
+  font-weight: 950;
+}
+
+.PetRegisterPage_CompleteShell h1 {
+  margin: 18px 0 14px;
+  color: #172033;
+  font-size: 2.55rem;
+  font-weight: 950;
+  line-height: 1.18;
+  letter-spacing: 0;
+}
+
+.PetRegisterPage_CompleteShell > p {
+  margin: 0 0 30px;
+  color: #667085;
+  font-size: 1.05rem;
+  font-weight: 750;
+  line-height: 1.75;
+}
+
+.PetRegisterPage_CompletePetCard {
+  width: min(100%, 540px);
+  padding: 18px;
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  gap: 26px;
+  align-items: center;
+  border: 1px solid #f1dfe4;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 20px 48px rgba(31, 41, 55, 0.07);
+  text-align: left;
+}
+
+.PetRegisterPage_CompletePetCard img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
+.PetRegisterPage_CompletePetCard div > span {
+  display: inline-flex;
+  margin-bottom: 10px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--pet-primary-soft);
+  color: var(--pet-primary);
+  font-size: 0.75rem;
+  font-weight: 950;
+}
+
+.PetRegisterPage_CompletePetCard strong {
+  display: block;
+  margin-bottom: 12px;
+  color: #172033;
+  font-size: 2rem;
+  font-weight: 950;
+  line-height: 1.15;
+}
+
+.PetRegisterPage_CompletePetCard p {
+  margin: 8px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #667085;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.PetRegisterPage_CompletePetCard p svg {
+  width: 26px;
+  height: 26px;
+  padding: 6px;
+  border-radius: 999px;
+  background: #fff0f4;
+  color: #ff4f75;
+}
+
+.PetRegisterPage_CompletePetCard p + p svg {
+  background: #eef6ff;
+  color: #4d8df7;
+}
+
+.PetRegisterPage_CompletePrimary {
+  width: min(100%, 590px);
+  min-height: 76px;
+  margin-top: 22px;
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #ef1670 0%, #ff3d76 54%, #e91568 100%);
+  color: #fff;
+  font-size: 1.38rem;
+  font-weight: 950;
+  box-shadow: 0 22px 42px rgba(239, 22, 112, 0.24);
+}
+
+.PetRegisterPage_CompletePrimary svg {
+  width: 24px;
+  height: 24px;
+}
+
+.PetRegisterPage_CompleteHelp {
+  margin-top: 14px;
+  color: #667085;
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+
+.PetRegisterPage_CompleteLinks {
+  width: min(100%, 760px);
+  margin-top: 26px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.PetRegisterPage_CompleteLinks button {
+  min-height: 118px;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr) 24px;
+  align-items: center;
+  gap: 16px;
+  border: 1px solid #f1dfe4;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.88);
+  color: #172033;
+  text-align: left;
+  box-shadow: 0 16px 38px rgba(31, 41, 55, 0.05);
+}
+
+.PetRegisterPage_CompleteLinks button > span {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #fff0f4, #ffe3ec);
+  color: #ff4f75;
+}
+
+.PetRegisterPage_CompleteLinks button > span svg {
+  width: 25px;
+  height: 25px;
+}
+
+.PetRegisterPage_CompleteLinks strong {
+  display: block;
+  margin-bottom: 8px;
+  color: #172033;
+  font-size: 1.02rem;
+  font-weight: 950;
+}
+
+.PetRegisterPage_CompleteLinks small {
+  color: #667085;
+  font-size: 0.88rem;
+  font-weight: 750;
+  line-height: 1.45;
+}
+
+.PetRegisterPage_CompleteLinks button > svg,
+.PetRegisterPage_CompleteMainLink svg {
+  color: #536072;
+}
+
+.PetRegisterPage_CompleteMainLink {
+  margin-top: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: transparent;
+  color: #536072;
+  font-size: 0.92rem;
+  font-weight: 850;
+}
+
+@media (max-width: 1080px) {
+  .PetRegisterPage_Shell,
+  .PetRegisterPage_ConfirmLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .PetRegisterPage_Summary {
+    position: static;
+  }
+
+  .PetRegisterPage_SpeciesGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .PetRegisterPage_CompleteLinks {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .PetRegisterPage {
+    padding: 14px;
+  }
+
+  .PetRegisterPage_Header {
+    grid-template-columns: 1fr;
+    height: auto;
+    gap: 8px;
+    align-items: start;
+  }
+
+  .PetRegisterPage_Header strong,
+  .PetRegisterPage_Header span {
+    justify-self: start;
+  }
+
+  .PetRegisterPage_FormCard {
+    padding: 18px;
+  }
+
+  .PetRegisterPage_FieldGrid,
+  .PetRegisterPage_Actions,
+  .PetRegisterPage_ConfirmList,
+  .PetRegisterPage_ProfilePreviewGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .PetRegisterPage_SpeciesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .PetRegisterPage_Segments {
+    grid-template-columns: 1fr;
+  }
+
+  .PetRegisterPage_Complete {
+    padding: 0 14px 36px;
+  }
+
+  .PetRegisterPage_CompleteHeader {
+    width: calc(100% + 28px);
+    height: auto;
+    min-height: 58px;
+    margin: 0 -14px 34px;
+    padding: 12px 18px;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    justify-items: start;
+  }
+
+  .PetRegisterPage_CompleteHeader strong {
+    justify-self: start;
+  }
+
+  .PetRegisterPage_CompleteShell h1 {
+    font-size: 2rem;
+  }
+
+  .PetRegisterPage_CompleteShell > p {
+    font-size: 0.95rem;
+  }
+
+  .PetRegisterPage_CompletePetCard {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .PetRegisterPage_CompletePetCard img {
+    max-height: 260px;
+  }
+
+  .PetRegisterPage_CompletePrimary {
+    min-height: 62px;
+    font-size: 1.05rem;
+  }
+
+  .PetRegisterPage_CompleteLinks button {
+    grid-template-columns: 48px minmax(0, 1fr) 20px;
+    padding: 16px;
+  }
+
+  .PetRegisterPage_CompleteLinks button > span {
+    width: 48px;
+    height: 48px;
+  }
+}

@@ -51,7 +51,7 @@ const MainTopBar = ({
           <em>5</em>
           <FaBell aria-hidden="true" />
         </button>
-        <button type="button" className="profile" onClick={onProfile}>
+        <button type="button" className="MainPage_profileButton" onClick={onProfile}>
           <img src={profileImage} alt="" />
           <strong>{displayName}</strong>
           <FaChevronDown aria-hidden="true" />

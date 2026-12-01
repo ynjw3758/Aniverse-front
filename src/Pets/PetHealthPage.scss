@@ -1,0 +1,102 @@
+.PetHealthPage { min-height: calc(100vh - 78px); color: #172033; background: radial-gradient(circle at 7% 8%, #fff0f3 0, transparent 21%), #fffaf8; }
+.PetHealthPage *, .PetHealthPage *::before, .PetHealthPage *::after { box-sizing: border-box; }
+.PetHealthPage button { font: inherit; cursor: pointer; }
+.PetHealthPage_Shell { width: min(1368px, calc(100% - 64px)); margin: 0 auto; padding: 30px 0 72px; }
+.PetHealthPage_Back { display: inline-flex; align-items: center; gap: 8px; padding: 4px 0; border: 0; background: transparent; color: #46526a; font-size: .9rem; font-weight: 800; }
+.PetHealthPage_Back:hover { color: #f13f68; }
+.PetHealthPage_Hero { display: flex; align-items: center; gap: 24px; margin: 26px 0 24px; }
+.PetHealthPage_Hero > img { width: 116px; height: 116px; border: 1px solid #f3dfe3; border-radius: 50%; object-fit: cover; background: #fff0f3; }
+.PetHealthPage_Hero h1, .PetHealthPage_SectionHeader h2 { margin: 0; color: #172033; letter-spacing: 0; }
+.PetHealthPage_Hero h1 { font-size: 1.85rem; }
+.PetHealthPage_Hero p, .PetHealthPage_SectionHeader p { margin: 7px 0 0; color: #667085; font-size: .93rem; font-weight: 650; }
+.PetHealthPage_Hero ul { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 15px 0 0; list-style: none; }
+.PetHealthPage_Hero li { display: inline-flex; align-items: center; gap: 7px; color: #627087; font-size: .88rem; font-weight: 750; }
+.PetHealthPage_Hero li svg { color: #ff4f73; }
+.PetHealthPage_Section { margin-top: 16px; padding: 20px; border: 1px solid #f3dfe3; border-radius: 18px; background: #fff; box-shadow: 0 12px 30px rgba(23,32,51,.035); }
+.PetHealthPage_SectionHeader { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 17px; }
+.PetHealthPage_SectionHeader > div:first-child { display: flex; align-items: flex-start; gap: 15px; }
+.PetHealthPage_SectionHeader > div:first-child > span { display: grid; flex: 0 0 auto; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: #fff0f4; color: #ff4f73; font-size: 1.08rem; }
+.PetHealthPage_SectionHeader h2 { font-size: 1.15rem; }
+.PetHealthPage_Actions { display: flex; gap: 10px; }
+.PetHealthPage_Actions button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 8px; font-size: .83rem; font-weight: 850; }
+.PetHealthPage_Actions .primary { border: 0; background: #ff4f73; color: #fff; }
+.PetHealthPage_Actions .secondary { border: 1px solid #f4b9c6; background: #fff; color: #ee3f67; }
+.PetHealthPage_List { overflow: hidden; border: 1px solid #edf0f4; border-radius: 12px; }
+.PetHealthPage_List article { display: grid; grid-template-columns: 190px 150px minmax(180px, 1fr) minmax(260px, 1.55fr) auto 14px; align-items: center; gap: 12px; min-height: 58px; padding: 10px 18px; border-bottom: 1px solid #edf0f4; }
+.PetHealthPage_List article:last-child { border-bottom: 0; }
+.PetHealthPage_List time { color: #172033; font-size: .9rem; font-weight: 850; }
+.PetHealthPage_List time small { margin-left: 5px; color: #667085; font-size: .82rem; }
+.PetHealthPage_Type { display: inline-flex; align-items: center; justify-content: center; gap: 7px; width: fit-content; padding: 7px 13px; border-radius: 999px; background: #fff2f5; color: #f0446b; font-size: .76rem; font-weight: 800; white-space: nowrap; }
+.PetHealthPage_List strong { color: #263247; font-size: .9rem; font-weight: 850; }
+.PetHealthPage_List p { overflow: hidden; margin: 0; color: #69758a; font-size: .83rem; font-weight: 620; text-overflow: ellipsis; white-space: nowrap; }
+.PetHealthPage_List em { min-width: 72px; padding: 7px 12px; border-radius: 999px; background: #fff3f6; color: #f0446b; font-size: .74rem; font-style: normal; font-weight: 850; text-align: center; }
+.PetHealthPage_List > article > svg { color: #526176; font-size: .74rem; }
+.PetHealthPage_ManagementGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.PetHealthPage_ManagementGrid button { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 13px; min-height: 118px; padding: 18px; border: 1px solid #f6dce2; border-radius: 12px; background: #fff; color: #172033; text-align: left; }
+.PetHealthPage_ManagementGrid button:hover { border-color: #f5afbf; box-shadow: 0 12px 24px rgba(255,79,115,.08); transform: translateY(-1px); }
+.PetHealthPage_ManagementGrid button > span { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: #fff0f4; color: #ff4f73; font-size: 1.15rem; }
+.PetHealthPage_ManagementGrid strong, .PetHealthPage_ManagementGrid small { display: block; }
+.PetHealthPage_ManagementGrid strong { margin-bottom: 6px; font-size: .91rem; font-weight: 850; }
+.PetHealthPage_ManagementGrid small { color: #728096; font-size: .77rem; font-weight: 630; line-height: 1.45; }
+.PetHealthPage_ManagementGrid button > svg { color: #f0446b; font-size: .83rem; }
+@media (max-width: 1100px) { .PetHealthPage_List article { grid-template-columns: 150px 130px minmax(150px, 1fr) minmax(180px, 1.2fr) auto 14px; } .PetHealthPage_ManagementGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .PetHealthPage_Shell { width: min(100% - 32px, 580px); padding: 22px 0 48px; } .PetHealthPage_Hero { align-items: flex-start; } .PetHealthPage_Hero > img { width: 82px; height: 82px; } .PetHealthPage_Hero h1 { font-size: 1.45rem; } .PetHealthPage_SectionHeader { align-items: flex-start; flex-direction: column; } .PetHealthPage_Actions { width: 100%; } .PetHealthPage_Actions button { flex: 1; } .PetHealthPage_List article { grid-template-columns: 1fr auto; gap: 8px; } .PetHealthPage_List time { grid-column: 1; } .PetHealthPage_Type { grid-column: 1; } .PetHealthPage_List strong { grid-column: 1; } .PetHealthPage_List p { grid-column: 1; white-space: normal; } .PetHealthPage_List em, .PetHealthPage_List > article > svg { grid-column: 2; grid-row: 1; } .PetHealthPage_List > article > svg { grid-row: 2; } }
+@media (max-width: 460px) { .PetHealthPage_ManagementGrid { grid-template-columns: 1fr; } .PetHealthPage_Hero ul { gap: 7px; } }
+.HealthSchedule_Backdrop { position: fixed; inset: 0; z-index: 1000; display: flex; justify-content: flex-end; background: rgba(20, 24, 38, .48); }
+.HealthSchedule_Drawer { width: min(560px, 100%); height: 100%; display: flex; flex-direction: column; background: #fff; color: #172033; box-shadow: -8px 0 28px rgba(0,0,0,.12); }
+.HealthSchedule_Drawer * { box-sizing: border-box; }
+.HealthSchedule_Header { display: flex; justify-content: space-between; align-items: flex-start; padding: 28px 30px 18px; border-bottom: 1px solid #e9ebf0; }
+.HealthSchedule_Header h2 { margin: 0 0 12px; font-size: 1.6rem; }
+.HealthSchedule_Header > button { border: 0; background: transparent; color: #59657a; font-size: 1.25rem; cursor: pointer; }
+.HealthSchedule_Pet { display: flex; align-items: center; gap: 10px; font-size: .9rem; }
+.HealthSchedule_Pet img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; }
+.HealthSchedule_Pet span, .HealthSchedule_Fields label > span { color: #667085; }
+.HealthSchedule_Drawer form { display: flex; flex-direction: column; min-height: 0; flex: 1; }
+.HealthSchedule_Fields { flex: 1; overflow-y: auto; padding: 22px 30px; display: flex; flex-direction: column; gap: 22px; }
+.HealthSchedule_Fields fieldset { margin: 0; padding: 0; border: 0; }
+.HealthSchedule_Fields legend, .HealthSchedule_Fields label { display: block; font-size: .9rem; font-weight: 700; }
+.HealthSchedule_Fields em { color: #f22c67; font-style: normal; }
+.HealthSchedule_Types { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.HealthSchedule_Types button { min-height: 78px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; border: 1px solid #dce1eb; border-radius: 8px; background: white; color: #172033; font-weight: 700; cursor: pointer; }
+.HealthSchedule_Types button svg { color: #f22c67; font-size: 1.35rem; }
+.HealthSchedule_Types button.selected { border-color: #f22c67; background: #fff3f6; }
+.HealthSchedule_Fields input:not([type=checkbox]), .HealthSchedule_Fields textarea, .HealthSchedule_Fields select { display: block; width: 100%; margin-top: 8px; padding: 10px 12px; min-height: 44px; border: 1px solid #d5dce7; border-radius: 8px; background: white; color: #172033; font: inherit; }
+.HealthSchedule_Fields input[aria-invalid=true] { border-color: #f22c67; }
+.HealthSchedule_Fields textarea { min-height: 100px; resize: vertical; }
+.HealthSchedule_Row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.HealthSchedule_Count { display: block; margin-top: 4px; color: #667085; text-align: right; font-weight: 400; }
+.HealthSchedule_Error { display: block; margin: 6px 0 0; color: #e6295e; font-size: .8rem; }
+.HealthSchedule_Reminder { padding-top: 20px; border-top: 1px solid #e9ebf0; }
+.HealthSchedule_Reminder > div { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.HealthSchedule_Reminder strong { display: flex; align-items: center; gap: 8px; }
+.HealthSchedule_Reminder strong svg { color: #f22c67; }
+.HealthSchedule_Toggle { display: flex !important; align-items: center; gap: 8px; cursor: pointer; }
+.HealthSchedule_Toggle input { position: absolute; opacity: 0; }
+.HealthSchedule_Toggle span { width: 42px; height: 24px; border-radius: 20px; background: #ccd2dc; position: relative; }
+.HealthSchedule_Toggle span::after { content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: white; }
+.HealthSchedule_Toggle input:checked + span { background: #f22c67; }
+.HealthSchedule_Toggle input:checked + span::after { left: 21px; }
+.HealthSchedule_Toggle input:focus-visible + span { outline: 2px solid #172033; outline-offset: 2px; }
+.HealthSchedule_Drawer footer { display: grid; grid-template-columns: 1fr 1.35fr; gap: 12px; padding: 16px 30px; border-top: 1px solid #e9ebf0; }
+.HealthSchedule_Drawer footer button { min-height: 48px; border: 1px solid #d5dce7; border-radius: 8px; background: white; color: #172033; font-weight: 700; cursor: pointer; }
+.HealthSchedule_Drawer footer button[type=submit] { border-color: #f22c67; background: #f22c67; color: white; }
+@media (max-width: 480px) { .HealthSchedule_Header, .HealthSchedule_Fields, .HealthSchedule_Drawer footer { padding-left: 18px; padding-right: 18px; } .HealthSchedule_Row { gap: 10px; } .HealthSchedule_Types button { font-size: .75rem; } }
+.HealthSchedule_Mode { display: flex; gap: 4px; padding: 12px 30px 0; }
+.HealthSchedule_Mode button { flex: 1; padding: 10px; border: 0; border-bottom: 2px solid #e9ebf0; background: transparent; color: #667085; font-weight: 700; cursor: pointer; }
+.HealthSchedule_Mode button.selected { border-bottom-color: #f22c67; color: #e6295e; }
+.HealthSchedule_Hospital p { margin: 8px 0; color: #667085; font-size: .85rem; }
+.HealthSchedule_Search { display: flex; align-items: center; gap: 10px; position: relative; }
+.HealthSchedule_Search > svg { position: absolute; left: 14px; color: #667085; pointer-events: none; }
+.HealthSchedule_Fields .HealthSchedule_Search input { margin: 0; padding-left: 38px; flex: 1; min-width: 0; }
+.HealthSchedule_Search button { width: 46px; height: 44px; flex: none; border: 0; border-radius: 8px; background: #f22c67; color: white; font-size: 1rem; cursor: pointer; }
+.HealthSchedule_HospitalNotice { padding: 18px; border-radius: 8px; background: #fff1f5; font-size: .9rem; }
+.HealthSchedule_HospitalNotice p { margin: 8px 0 0; color: #667085; }
+.HealthSchedule_Drawer footer button:disabled { opacity: .42; cursor: not-allowed; }
+.HealthSchedule_Avatar { display: grid; place-items: center; width: 42px; height: 42px; flex: none; border-radius: 50%; background: #fff1f5; color: #f22c67 !important; }
+.PetHealthPage_EmptyImage { display: grid; place-items: center; width: 112px; height: 112px; flex: none; border-radius: 50%; background: #fff1f5; color: #f22c67; font-size: 2rem; }
+.HealthSchedule_Results { display: grid; gap: 8px; margin-top: 12px; }
+.HealthSchedule_Results button, .HealthSchedule_SelectedHospital { display: grid; gap: 6px; width: 100%; padding: 14px; border: 1px solid #e3e7ee; border-radius: 8px; background: #fff; color: #172033; text-align: left; }
+.HealthSchedule_Results button.selected { border-color: #f22c67; background: #fff3f6; }
+.HealthSchedule_Results span, .HealthSchedule_SelectedHospital span, .HealthSchedule_Notice { color: #667085; font-size: .85rem; }
+.HealthSchedule_SelectedHospital button { justify-self: start; border: 0; padding: 0; background: transparent; color: #e6295e; }
+.HealthSchedule_Drawer footer button:last-child { border-color: #f22c67; background: #f22c67; color: #fff; }

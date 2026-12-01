@@ -58,7 +58,9 @@ type content_info = {
   Commnet_cnt:number,
   Local:string,
   Ct_date:string
-  ondeactivate:(chage_data:object) => void
+  ondeactivate:(chage_data:object) => void,
+  summaryMode?: boolean,
+  onSummaryAction?: () => void
 }
 
 //#endregion
@@ -457,6 +459,10 @@ const textareaRef = useRef<HTMLTextAreaElement>(null);
     }
     
      const commentHandler =(event:React.ChangeEvent<HTMLTextAreaElement>) =>{
+      if (props.summaryMode) {
+        props.onSummaryAction?.();
+        return;
+      }
       
       const findgoal = event.target.value.lastIndexOf("@");
       if(event.target.value.length-1 ==findgoal && iskeyboard === true){
@@ -546,14 +552,22 @@ const textareaRef = useRef<HTMLTextAreaElement>(null);
        const CompleteModal_Close =() =>{
         setComplete(false);
       }
-      const fulltext =() =>{
-        setFullText(true);
+    const fulltext =() =>{
+      if (props.summaryMode) {
+        props.onSummaryAction?.();
+        return;
+      }
+      setFullText(true);
         setShowComment(false);
         setiSExpanded(false);
         setIsmore(false);
         setIsfull(true);
       }
       const showAllComment=() =>{
+        if (props.summaryMode) {
+          props.onSummaryAction?.();
+          return;
+        }
         console.log("댓글 보기")
         const data={Img :img , Video:vid, MyComment:props.Commnets, MyProfile:props.profile, 
           MyNick:props.nickname, ContentId:props.conntetid ,UserId:props.UserId, 
@@ -617,6 +631,10 @@ const textareaRef = useRef<HTMLTextAreaElement>(null);
 //                             +--------------------
 //#region
     const ClickHeart =() =>{
+      if (props.summaryMode) {
+        props.onSummaryAction?.();
+        return;
+      }
 
       if(checkheart == false){
         if(props.Like == "O"){//이미 내가 누른 상태
@@ -1006,7 +1024,7 @@ const textareaRef = useRef<HTMLTextAreaElement>(null);
        </div>
        <div className="Mainpage_Content_Icon">
         <img src={hearticon} id="heart" onClick={ClickHeart} key={props.conntetid} />
-        <img src={replyimg} id="reply"/>
+        <img src={replyimg} id="reply" onClick={() => props.onSummaryAction?.()}/>
        </div>
        <div className="Mainpage_Content_subItem">
         {checkheart && (<>
@@ -1050,7 +1068,7 @@ const textareaRef = useRef<HTMLTextAreaElement>(null);
                />
         </>)}
         {!isloading && (<>
-          <textarea  placeholder="댓글 달기" onChange={commentHandler} value={emoticon} ref={textareaRef}
+          <textarea  placeholder="댓글 달기" onFocus={() => props.summaryMode && props.onSummaryAction?.()} onChange={commentHandler} value={emoticon} ref={textareaRef}
           onKeyDown={KeyDOWNHandler} onInput={te_inpuHandler}/>  
         <img src={emoimg}  onClick={EmojiHandler}/>
            {ispost && (<div className="Mainpage_Content_commnet_post">
@@ -1086,7 +1104,7 @@ const textareaRef = useRef<HTMLTextAreaElement>(null);
           </div>
           <div className="Mainpage_Content_Icon">
         <img src={hearticon} id="heart" onClick={ClickHeart}/>
-        <img src={replyimg} id="reply"/>
+        <img src={replyimg} id="reply" onClick={() => props.onSummaryAction?.()}/>
        </div>
        <div className="Mainpage_Content_subItem">
        {checkheart && (<>
@@ -1129,7 +1147,7 @@ const textareaRef = useRef<HTMLTextAreaElement>(null);
                />
         </div>)}
         {!isloading && (<>
-          <textarea  placeholder="댓글 달기" onChange={commentHandler} value={emoticon} ref={textareaRef}
+          <textarea  placeholder="댓글 달기" onFocus={() => props.summaryMode && props.onSummaryAction?.()} onChange={commentHandler} value={emoticon} ref={textareaRef}
            onKeyDown={KeyDOWNHandler} onInput={te_inpuHandler}/>  
         <img src={emoimg}  onClick={EmojiHandler}/>
            {ispost && (<div className="Mainpage_Content_commnet_post">

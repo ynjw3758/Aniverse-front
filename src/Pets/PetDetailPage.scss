@@ -1,0 +1,337 @@
+.PetDetailPage {
+  color: #172033;
+}
+
+.PetDetailPage *,
+.PetDetailPage *::before,
+.PetDetailPage *::after {
+  box-sizing: border-box;
+}
+
+.PetDetailPage button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.PetDetailPage_Shell {
+  width: min(1180px, calc(100% - 64px));
+  margin: 0 auto;
+  padding: 46px 0 68px;
+}
+
+.PetDetailPage_ProfileCard,
+.PetDetailPage_InfoCard,
+.PetDetailPage_ManagementCard {
+  background: #fff;
+  border: 1px solid #f3dfe3;
+  box-shadow: 0 10px 28px rgba(23, 32, 51, 0.04);
+}
+
+.PetDetailPage_ProfileCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 28px;
+  min-height: 222px;
+  padding: 26px 30px;
+  border-radius: 20px;
+}
+
+.PetDetailPage_ProfileImage {
+  flex: 0 0 auto;
+  width: 164px;
+  height: 164px;
+  border-radius: 18px;
+  object-fit: cover;
+  background: #fff4f5;
+}
+
+.PetDetailPage_ProfileContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.PetDetailPage_ProfileHeading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.PetDetailPage_ProfileHeading span,
+.PetDetailPage_SectionHeading span,
+.PetDetailPage_ManagementHeading > span {
+  display: block;
+  margin-bottom: 5px;
+  color: #ff4f73;
+  font-size: 0.78rem;
+  font-weight: 850;
+}
+
+.PetDetailPage_ProfileHeading h1,
+.PetDetailPage_SectionHeading h2,
+.PetDetailPage_ManagementHeading h2 {
+  margin: 0;
+  color: #172033;
+  letter-spacing: 0;
+}
+
+.PetDetailPage_ProfileHeading h1 {
+  font-size: 2rem;
+  line-height: 1.15;
+}
+
+.PetDetailPage_EditButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: 0 0 auto;
+  padding: 8px 11px;
+  border: 1px solid #f2cfd7;
+  border-radius: 8px;
+  background: #fff;
+  color: #ed4267;
+  font-size: 0.79rem;
+  font-weight: 800;
+}
+
+.PetDetailPage_EditButton:hover {
+  background: #fff6f8;
+}
+
+.PetDetailPage_ProfileMeta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 9px;
+  color: #667085;
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+
+.PetDetailPage_ProfileMeta svg {
+  color: #ff4f73;
+  font-size: 0.88rem;
+}
+
+.PetDetailPage_ProfileMeta i {
+  width: 3px;
+  height: 3px;
+  margin: 0 4px;
+  border-radius: 50%;
+  background: #c4cad5;
+}
+
+.PetDetailPage_Description {
+  margin: 0;
+  color: #667085;
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+
+.PetDetailPage_InfoGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.PetDetailPage_InfoCard {
+  min-height: 222px;
+  padding: 24px 26px;
+  border-radius: 18px;
+}
+
+.PetDetailPage_SectionHeading {
+  padding-bottom: 18px;
+  border-bottom: 1px solid #f2e8e9;
+}
+
+.PetDetailPage_SectionHeading h2,
+.PetDetailPage_ManagementHeading h2 {
+  font-size: 1.16rem;
+}
+
+.PetDetailPage_BasicList,
+.PetDetailPage_SpeciesList {
+  margin: 0;
+}
+
+.PetDetailPage_BasicList > div {
+  display: grid;
+  grid-template-columns: minmax(130px, 1fr) auto;
+  align-items: center;
+  min-height: 47px;
+  border-bottom: 1px solid #f7eff0;
+}
+
+.PetDetailPage_BasicList > div:last-child,
+.PetDetailPage_SpeciesList > div:last-child {
+  border-bottom: 0;
+}
+
+.PetDetailPage_BasicList dt,
+.PetDetailPage_SpeciesList dt {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #667085;
+  font-size: 0.88rem;
+  font-weight: 750;
+}
+
+.PetDetailPage_BasicList dt span {
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  border-radius: 8px;
+  background: #fff2f4;
+  color: #ff4f73;
+}
+
+.PetDetailPage_BasicList dd,
+.PetDetailPage_SpeciesList dd {
+  margin: 0;
+  color: #263247;
+  font-size: 0.9rem;
+  font-weight: 850;
+}
+
+.PetDetailPage_SpeciesList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 28px;
+}
+
+.PetDetailPage_SpeciesList > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 47px;
+  border-bottom: 1px solid #f7eff0;
+}
+
+.PetDetailPage_Management {
+  margin-top: 36px;
+}
+
+.PetDetailPage_ManagementHeading {
+  margin-bottom: 16px;
+}
+
+.PetDetailPage_ManagementHeading > span {
+  color: #a1a8b6;
+}
+
+.PetDetailPage_ManagementHeading p {
+  margin: 8px 0 0;
+  color: #667085;
+  font-size: 0.93rem;
+}
+
+.PetDetailPage_ManagementGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.PetDetailPage_ManagementCard {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 13px;
+  min-height: 116px;
+  padding: 18px;
+  border-radius: 16px;
+  text-align: left;
+}
+
+.PetDetailPage_ManagementCard:hover {
+  border-color: #f5bdca;
+  box-shadow: 0 12px 26px rgba(255, 79, 117, 0.1);
+  transform: translateY(-2px);
+}
+
+.PetDetailPage_ManagementCard > span {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #fff0f3;
+  color: #ff4f73;
+}
+
+.PetDetailPage_ManagementCard strong,
+.PetDetailPage_ManagementCard small {
+  display: block;
+}
+
+.PetDetailPage_ManagementCard strong {
+  margin-bottom: 5px;
+  color: #172033;
+  font-size: 0.96rem;
+  font-weight: 850;
+}
+
+.PetDetailPage_ManagementCard small {
+  color: #7b8495;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.PetDetailPage_ManagementCard > svg {
+  color: #a6aebe;
+  font-size: 0.86rem;
+}
+
+@media (max-width: 900px) {
+  .PetDetailPage_InfoGrid,
+  .PetDetailPage_ManagementGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .PetDetailPage_Shell {
+    width: min(100% - 32px, 520px);
+    padding: 24px 0 44px;
+  }
+
+  .PetDetailPage_ProfileCard {
+    align-items: flex-start;
+    gap: 18px;
+    min-height: 0;
+    padding: 20px;
+  }
+
+  .PetDetailPage_ProfileImage {
+    width: 96px;
+    height: 96px;
+    border-radius: 14px;
+  }
+
+  .PetDetailPage_ProfileHeading {
+    display: block;
+  }
+
+  .PetDetailPage_ProfileHeading h1 {
+    font-size: 1.5rem;
+  }
+
+  .PetDetailPage_EditButton {
+    margin-top: 14px;
+  }
+
+  .PetDetailPage_InfoGrid,
+  .PetDetailPage_ManagementGrid,
+  .PetDetailPage_SpeciesList {
+    grid-template-columns: 1fr;
+  }
+
+  .PetDetailPage_SpeciesList {
+    column-gap: 0;
+  }
+}

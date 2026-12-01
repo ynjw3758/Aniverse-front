@@ -28,6 +28,11 @@ import Landing_Gateway from "../Error_Page/Landing_Gateway";
 import Landing_BadRequest from "../Error_Page/Landing_BadRequest";
 import NotFound from "../Error_Page/NotFound";
 import LbNotFound from "../Error_Page/LbNotFound";
+import PetRegisterPage from "../Pets/PetRegisterPage";
+import PetDetailPage from "../Pets/PetDetailPage";
+import PetLayout from "../Pets/PetLayout";
+import PetEditPage from "../Pets/PetEditPage";
+import PetHealthPage from "../Pets/PetHealthPage";
 
 const router = createBrowserRouter([
   {
@@ -109,6 +114,30 @@ const router = createBrowserRouter([
             <ShowChatWrapper />
           </WebSocket_Chat_Provider>
         ),
+      },
+    ],
+  },
+  {
+    path: "/pets/register",
+    element: <PetRegisterPage />,
+    errorElement: <Not_found />,
+  },
+  {
+    path: "/pets/:petId",
+    element: <PetLayout />,
+    errorElement: <Not_found />,
+    children: [
+      {
+        index: true,
+        element: <PetDetailPage />,
+      },
+      {
+        path: "edit",
+        element: <PetEditPage />,
+      },
+      {
+        path: "health",
+        element: <PetHealthPage />,
       },
     ],
   },

@@ -519,6 +519,54 @@
     object-fit: cover;
 }
 
+.MainPage_communityPanel .MainContents_total_content {
+    padding: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+.MainPage_communityPanel .Mainpage_Content_userinfo {
+    min-height: 52px !important;
+    margin-bottom: 12px !important;
+}
+
+.MainPage_communityPanel .Mainpage_Content_Item,
+.MainPage_communityPanel .Mainpage_Content_MultiItem {
+    max-height: 190px !important;
+}
+
+.MainPage_communityPanel .Mainpage_Content_Item img,
+.MainPage_communityPanel .Mainpage_Content_Item img:hover,
+.MainPage_communityPanel .Mainpage_Content_Item video,
+.MainPage_communityPanel .Mainpage_Content_Item video:hover,
+.MainPage_communityPanel .Mainpage_Content_MultiItem img,
+.MainPage_communityPanel .Mainpage_Content_MultiItem img:hover,
+.MainPage_communityPanel .Mainpage_Content_MultiItem video,
+.MainPage_communityPanel .Mainpage_Content_MultiItem video:hover {
+    height: 190px !important;
+    object-fit: cover !important;
+}
+
+.MainPage_communityPanel .Mainpage_Content_Icon {
+    margin-top: 12px !important;
+}
+
+.MainPage_communityPanel .Mainpage_Content_subItem {
+    display: none !important;
+}
+
+.MainPage_communityPanel .Mainpage_Content_MultiItem .Slide_left,
+.MainPage_communityPanel .Mainpage_Content_MultiItem .Slide_right {
+    width: 44px !important;
+    height: 44px !important;
+}
+
+.MainPage_communityPanel .Mainpage_Content_MultiItem .Slide_left img,
+.MainPage_communityPanel .Mainpage_Content_MultiItem .Slide_right img {
+    width: 44px !important;
+    height: 44px !important;
+}
+
 .MainPage_feedColumn .Mainpage_Content_slide_right,
 .MainPage_feedColumn .Mainpage_Content_slide_left {
     position: absolute;

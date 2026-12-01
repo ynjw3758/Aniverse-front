@@ -142,20 +142,20 @@ body:has(.MainPage_back) {
   font-weight: 900;
 }
 
-.MainPage_topActions .profile {
+.MainPage_topActions .MainPage_profileButton {
   min-width: 134px;
   justify-content: flex-start;
   gap: 9px;
 }
 
-.MainPage_topActions .profile img {
+.MainPage_topActions .MainPage_profileButton img {
   width: 38px;
   height: 38px;
   border-radius: 999px;
   object-fit: cover;
 }
 
-.MainPage_topActions .profile strong {
+.MainPage_topActions .MainPage_profileButton strong {
   max-width: 74px;
   overflow: hidden;
   color: #111827;
@@ -165,7 +165,7 @@ body:has(.MainPage_back) {
   white-space: nowrap;
 }
 
-.MainPage_topActions .profile svg {
+.MainPage_topActions .MainPage_profileButton svg {
   width: 12px;
   height: 12px;
 }
@@ -530,8 +530,31 @@ body:has(.MainPage_back) {
   width: 100%;
 }
 
+.MainPage_communityPanel {
+  align-self: start;
+  min-height: 344px;
+}
+
+.MainPage_communityPanel .MainPage_legacyFeed {
+  min-height: 252px;
+}
+
+.MainPage_communityPanel .MainContents_position {
+  gap: 0;
+}
+
+.MainPage_communityPanel .Main_Contents {
+  min-height: auto;
+}
+
+.MainPage_communityPanel .upload_story,
+.MainPage_communityPanel .login_loading {
+  min-height: 252px;
+}
+
 .MainPage_eventsPanel {
   align-self: start;
+  min-height: 344px;
 }
 
 .MainPage_eventList,
@@ -673,6 +696,27 @@ body:has(.MainPage_back) {
   object-fit: cover;
 }
 
+.MainPage_petList .MainPage_petAvatar {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  min-width: 46px;
+  place-items: center;
+  gap: 0;
+  border-radius: 999px;
+  background: #fff0f4;
+  color: var(--pet-primary);
+  font-size: 0.9rem;
+  font-weight: 900;
+}
+
+.MainPage_emptyPets {
+  margin: 4px 0 10px;
+  color: #7b8495;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
 .MainPage_petList span {
   min-width: 0;
   display: flex;
@@ -723,6 +767,18 @@ body:has(.MainPage_back) {
   font-weight: 900;
 }
 
+.MainPage_addPetInline {
+  width: 100%;
+  min-height: 38px;
+  margin: -4px 0 12px;
+  border: 1px solid #ffd1dc !important;
+  border-radius: 8px;
+  background: #fff5f7 !important;
+  color: var(--pet-primary);
+  font-size: 0.82rem;
+  font-weight: 950;
+}
+
 .MainPage_recommendList button {
   grid-template-columns: 58px minmax(0, 1fr);
 }
@@ -743,6 +799,64 @@ body:has(.MainPage_back) {
   color: #fff;
   font-size: 0.84rem;
   font-weight: 900;
+}
+
+.MainPage_policyModalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(17, 24, 39, 0.42);
+  backdrop-filter: blur(6px);
+}
+
+.MainPage_policyModal {
+  width: min(100%, 380px);
+  padding: 24px;
+  border: 1px solid #edf0f5;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 24px 60px rgba(17, 24, 39, 0.22);
+}
+
+.MainPage_policyModal h2 {
+  margin: 0;
+  color: #172033;
+  font-size: 1.12rem;
+  font-weight: 950;
+  letter-spacing: 0;
+}
+
+.MainPage_policyModal p {
+  margin: 12px 0 20px;
+  color: #647084;
+  font-size: 0.9rem;
+  font-weight: 750;
+  line-height: 1.65;
+}
+
+.MainPage_policyModal div {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.MainPage_policyModal button {
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 8px;
+  background: var(--pet-primary) !important;
+  color: #fff;
+  font-size: 0.86rem;
+  font-weight: 900;
+}
+
+.MainPage_policyModal button.ghost {
+  border: 1px solid #e5e8ef !important;
+  background: #fff !important;
+  color: #667085;
 }
 
 @media (max-width: 1320px) {
@@ -789,7 +903,7 @@ body:has(.MainPage_back) {
     display: none;
   }
 
-  .MainPage_topActions button:not(.profile) {
+  .MainPage_topActions button:not(.MainPage_profileButton) {
     display: none;
   }
 

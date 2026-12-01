@@ -2,11 +2,10 @@ import HeroPets from "../../assets/images/explore_hero_pets.png";
 
 type MainHeroProps = {
   displayName: string;
-  onAddPet: () => void;
   onHealthClick: () => void;
 };
 
-const MainHero = ({ displayName, onAddPet, onHealthClick }: MainHeroProps) => {
+const MainHero = ({ displayName, onHealthClick }: MainHeroProps) => {
   return (
     <>
       <div className="MainPage_welcome">
@@ -14,7 +13,6 @@ const MainHero = ({ displayName, onAddPet, onHealthClick }: MainHeroProps) => {
           <h1>안녕하세요, {displayName}님!</h1>
           <p>오늘도 모든 반려동물과 행복한 하루 보내세요.</p>
         </div>
-        <button type="button" onClick={onAddPet}>+ 반려동물 추가</button>
       </div>
 
       <section className="MainPage_hero">

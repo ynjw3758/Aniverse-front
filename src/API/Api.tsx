@@ -62,9 +62,6 @@ export const api: AxiosInstance = axios.create({
   baseURL: GATEWAY_URL,
   withCredentials: true,
   timeout: 10000,
-  headers: {
-    "Content-Type": "application/json",
-  },
 });
 
 // 중복 리다이렉트 방지

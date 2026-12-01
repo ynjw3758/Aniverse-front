@@ -30,7 +30,7 @@ const LandingGuideSection = () => {
           <div className="LandingGuideSection_VisualBadges">
             <span>팁</span>
             <span>케어</span>
-            <span>Q</span>
+            <span>FAQ</span>
           </div>
           <img
             src={GuideHeroAnimals}
